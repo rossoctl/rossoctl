@@ -4,7 +4,10 @@ draft: true       # excluded from https://www.rossoctl.dev/
 
 # Claude Code Skills Development
 
-Guide for developing, maintaining, and improving Claude Code skills in the Rossoctl repository.
+Guide for developing, maintaining, and improving Claude Code skills for Rossoctl.
+The skills live in the [rossoctl/agent-skills](https://github.com/rossoctl/agent-skills)
+repository and load into this repository as plugins from the `rossoctl-agent-skills`
+marketplace.
 
 ## Table of Contents
 
@@ -19,7 +22,9 @@ Guide for developing, maintaining, and improving Claude Code skills in the Rosso
 
 ## What Are Skills?
 
-Skills are structured SKILL.md files in `.claude/skills/` that teach Claude Code how to perform specific tasks. Each skill provides:
+Skills are structured SKILL.md files in the `skills/` directory of the
+[agent-skills repository](https://github.com/rossoctl/agent-skills) that teach
+Claude Code how to perform specific tasks. Each skill provides:
 
 - **Decision trees** — when to use which approach
 - **Copy-pasteable commands** — real commands, not pseudocode
@@ -77,18 +82,18 @@ flowchart TD
 |------|---------|:---:|-------------|
 | **Router** | `tdd/`, `rca/`, `ci/` | Yes | Picks the right sub-skill based on context |
 | **Workflow** | `tdd:ci`, `rca:kind`, `skills:scan` | Yes | Multi-step process with phases |
-| **Reference** | `k8s:pods`, `auth:keycloak-*` | No | Commands and troubleshooting for a topic |
+| **Reference** | `k8s-pods`, `auth-keycloak-*` | No | Commands and troubleshooting for a topic |
 | **Index** | `git/`, `k8s/`, `auth/` | No | Lists sub-skills, no routing logic |
 
 ### Naming Conventions
 
 ```
-.claude/skills/<category>:<name>/SKILL.md
+skills/<category>-<name>/SKILL.md   (in the agent-skills repository)
 ```
 
 - **Category** = domain area (tdd, rca, k8s, git, skills, etc.)
 - **Name** = specific skill within that category
-- **Colon notation** is required — Claude Code uses it for skill discovery
+- **Hyphen notation** is required — colons break checkouts on Windows and WSL
 - Directory name MUST match the `name:` field in frontmatter
 
 ## Skills Lifecycle
@@ -169,7 +174,7 @@ Run `skills:validate` on changed skills. Check:
 
 If you added a new skill:
 - Update the parent category SKILL.md
-- Update `.claude/skills/README.md` skill tree
+- Update the `skills/README.md` skill tree in the agent-skills repository
 - Check if CLAUDE.md needs updating
 
 ### Step 5: Create PR
@@ -286,6 +291,6 @@ flowchart TD
 
 ## Related Documentation
 
-- [Skills README](../../../.claude/skills/README.md) — complete skill tree and workflow diagrams
+- [Skills README](https://github.com/rossoctl/agent-skills/blob/main/skills/README.md) — complete skill tree and workflow diagrams
 - [AI Ops](../ai-ops/README.md) — broader Claude Code workflows
 - [CLAUDE.md](../../../CLAUDE.md) — repository-level instructions

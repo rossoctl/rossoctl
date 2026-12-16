@@ -298,8 +298,8 @@ Use `/tdd:hypershift` for iterative development:
 | `rossoctl/ui-v2/src/App.tsx` | Route registration |
 | `charts/rossoctl/templates/` | Helm chart for new config |
 | `docs/auth/keycloak-patterns.md` | Auth patterns for proxy |
-| `.claude/skills/auth/` | Auth setup skills |
-| `.claude/skills/genai/` | GenAI semantic conventions |
+| `agent-skills` repo `skills/auth/` | Auth setup skills |
+| `agent-skills` repo `skills/genai/` | GenAI semantic conventions |
 
 ---
 
