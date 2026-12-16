@@ -2,134 +2,54 @@
 
 ## Project Overview
 
-**Rossoctl** is a cloud-native middleware platform for deploying and orchestrating AI agents. It provides framework-neutral infrastructure for running agents (LangGraph, CrewAI, AG2, etc.) with authentication, authorization, trusted identity, and scaling.
-
-## Quick Start
-
-```bash
-# Deploy to Kind cluster
-./.github/scripts/local-setup/kind-full-test.sh --skip-cluster-destroy
-
-# Show service URLs
-./.github/scripts/local-setup/show-services.sh
-
-# Access UI at http://rossoctl-ui.localtest.me:8080 (see show-services.sh for credentials)
-```
+This repository holds the **organization-level documentation** for the Rossoctl
+projects, with links to the repositories that carry the details. The platform
+(installer, web console, backend, Helm charts) reached its final state in the
+[v0.9.0 release](https://github.com/rossoctl/rossoctl/releases/tag/v0.9.0) and
+is preserved on the `archive/platform` branch; it is not developed here.
 
 ## Repository Structure
 
 ```
 rossoctl/
-├── rossoctl/
-│   ├── ui-v2/              # React frontend
-│   ├── backend/            # FastAPI backend
-│   ├── tests/e2e/          # E2E tests
-│   └── examples/           # Example agents/tools
-├── charts/                 # Helm charts
-│   ├── rossoctl/            # Main platform chart
-│   └── rossoctl-deps/       # Dependencies
-├── deployments/
-│   └── envs/               # Environment values
-├── .claude/skills/         # Claude Code skills
-└── docs/                   # Documentation
+├── docs/            # Organization-level documentation (published to rossoctl.dev)
+│   ├── data-governance/
+│   └── reference/   # Glossary
+├── .claude/         # Claude Code settings (skills load from rossoctl/agent-skills)
+└── governance files # GOVERNANCE.md, MAINTAINERS.md, CONTRIBUTING.md, ...
 ```
-
-## Key Commands
-
-| Task | Command |
-|------|---------|
-| Deploy to Kind | `./.github/scripts/local-setup/kind-full-test.sh --skip-cluster-destroy` |
-| Deploy to OpenShift | `scripts/ocp/setup-rossoctl.sh` |
-| Run E2E tests | `uv run pytest rossoctl/tests/e2e/ -v` |
-| Run linter | `make lint` |
-| Pre-commit | `pre-commit run --all-files` |
 
 ## Claude Code Skills
 
-Skills in `.claude/skills/` provide guided workflows:
+Skills are maintained in
+[rossoctl/agent-skills](https://github.com/rossoctl/agent-skills) and load in
+this repository as plugins from the `rossoctl-agent-skills` marketplace (see
+`.claude/settings.json`). Skill names use hyphens (`tdd-kind`, not `tdd:kind`).
 
-| Category | Skills (invoke with `Skill` tool) |
-|----------|--------|
-| Kubernetes | `k8s:health`, `k8s:pods`, `k8s:logs` |
-| Clusters | `kind:cluster`, `hypershift:cluster` |
-| Auth | `auth:keycloak-confidential-client`, `auth:otel-oauth2-exporter` |
-| Istio | `istio:ambient-waypoint` |
-| OpenShift | `openshift:debug`, `openshift:routes`, `openshift:trusted-ca-bundle` |
-| Testing | `tdd:hypershift`, `testing:kubectl-debugging`, `k8s:live-debugging` |
-| Git | `git:worktree` |
+## Documentation Workflow
 
-See [docs/concepts/experiments/skills.md](docs/concepts/experiments/skills.md) for the skill index and [docs/_internal/developer/README.md](docs/_internal/developer/README.md) for Claude Code workflows.
-
-## HyperShift Cluster Access
-
-HyperShift hosted cluster kubeconfigs are stored at:
-
-```
-~/clusters/hcp/<MANAGED_BY_TAG>-<cluster-suffix>/auth/kubeconfig
-```
-
-Examples:
-- `~/clusters/hcp/rossoctl-hypershift-custom-uitst/auth/kubeconfig`
-- `~/clusters/hcp/rossoctl-hypershift-custom-mlflow/auth/kubeconfig`
-
-Use with kubectl/oc commands (auto-approved in settings.json):
-
-```bash
-export KUBECONFIG=~/clusters/hcp/rossoctl-hypershift-custom-uitst/auth/kubeconfig
-kubectl get pods -n rossoctl-system
-```
-
-The management cluster kubeconfig is separate (in `~/.kube/`).
-
-## Worktree Workflow
-
-Run worktree code from main repo (keeps credentials in one place):
-
-```bash
-# Stay in main repo
-# For HyperShift: source .env.<MANAGED_BY_TAG> (see .github/scripts/local-setup/README.md)
-source .env.rossoctl-hypershift-custom
-
-# Run worktree's test script
-.worktrees/my-feature/.github/scripts/local-setup/kind-full-test.sh --skip-cluster-destroy
-```
-
-## Key Technologies
-
-| Component | Purpose |
-|-----------|---------|
-| Istio Ambient | Service mesh (mTLS) |
-| Keycloak | OAuth/OIDC |
-| SPIRE | Workload identity (SPIFFE) |
-| Shipwright | Container builds |
-| Phoenix | LLM observability |
-
-## Namespaces
-
-- `rossoctl-system` - Platform components
-- `keycloak` - Identity provider
-- `team1`, `team2` - Agent namespaces
-
-## Protocols
-
-- **A2A**: Agent-to-Agent (Google) - `/.well-known/agent-card.json`
-- **MCP**: Model Context Protocol (Anthropic) - Tool integration
+- `docs/` is synced to [rossoctl.dev](https://rossoctl.dev/docs/) by the
+  `docs-dispatch.yaml` workflow on merges that touch `docs/**` or
+  `CONTRIBUTING.md`.
+- `docs-ci.yaml` runs markdownlint and a link check on changed files. Keep
+  relative links valid; point retired content at the v0.9.0 snapshot on
+  GitHub instead of deleting the link.
+- Pages with `draft: true` frontmatter are excluded from the site.
 
 ## Context Budget (MANDATORY)
 
-**Context window pollution is the #1 cost driver.** Build output, kubectl responses, and
-test results dumped into conversation history get re-read on every subsequent turn,
-causing exponential cost growth in long sessions. Follow these rules to minimize context usage.
+**Context window pollution is the #1 cost driver.** Command output dumped into
+conversation history gets re-read on every subsequent turn, causing
+exponential cost growth in long sessions. Follow these rules to minimize
+context usage.
 
 ### Rule 1: Redirect command output to files
 
 Any command that produces more than ~5 lines MUST redirect to a session-scoped log file:
 
 ```bash
-# Set a session-scoped log directory (use worktree/cluster name to avoid collisions)
-export LOG_DIR=/tmp/rossoctl/tdd/$WORKTREE   # TDD sessions
-export LOG_DIR=/tmp/rossoctl/rca/$WORKTREE   # RCA sessions
-export LOG_DIR=/tmp/rossoctl/k8s/$CLUSTER    # K8s debugging
+# Set a session-scoped log directory
+export LOG_DIR=/tmp/rossoctl/session/$WORKTREE
 mkdir -p $LOG_DIR
 
 # Pattern: redirect output, return only exit code
@@ -148,62 +68,13 @@ Task(subagent_type='Explore'):
    Do NOT read the whole file. Return: first error, test name, and 2-3 lines of context."
 ```
 
-Use subagents for BOTH failure analysis AND success verification (e.g., "verify traces appear in the log").
-
 ### Rule 3: Small output is OK inline
 
 These are fine without redirection (produce <5 lines):
 - `git status`, `git branch`, `git log --oneline -5`
-- `kubectl get nodes` (cluster health check)
 - `gh pr checks <number>` (CI status table)
 - `curl -s url | jq '.field'` (single JSON field)
 - `echo "EXIT:$?"` (exit codes)
-
-### What this prevents
-
-| Pattern | Context cost | Fix |
-|---------|-------------|-----|
-| `kubectl get pods -A` | 50-200 lines per call | Redirect to file |
-| `kubectl logs ... --tail=100` | 100 lines per call | Redirect to file |
-| `gh run view --log-failed` | 1000+ lines | Redirect + subagent |
-| `pytest -v` | 200+ lines | Redirect + subagent |
-| `helm template` | 500+ lines | Redirect + subagent |
-| `oc start-build --follow` | 100+ lines | Redirect + subagent |
-
-## Feature Flags (REQUIRED)
-
-All new features MUST be gated behind a feature flag, **disabled by default**.
-No exceptions — even if the feature "seems small." This keeps `main` shippable
-and lets us decouple merge velocity from release readiness.
-
-### Rules
-
-1. **Always off by default.** The flag must default to `False` / `off`.
-2. **Use the canonical mechanism.** Flags live in `rossoctl/backend/app/core/config.py`
-   as `rossoctl_feature_flag_<name>: bool = False` and are exposed to the frontend
-   via the `GET /api/v1/config/features` endpoint (see `app/routers/config.py`).
-3. **Guard at the module boundary.** Feature-flagged modules are conditionally
-   imported in `app/main.py`. Follow the existing pattern (try/except with
-   warning on ImportError).
-4. **Document the flag.** Add a one-line comment in `config.py` explaining what
-   the flag controls.
-
-### Current flags
-
-| Flag | Controls |
-|------|----------|
-| `rossoctl_feature_flag_admin` | Platform Status card and /platform-status endpoint |
-
-### TODO
-
-We need a canonical **global feature-flag context** that makes all flags
-accessible in a single object throughout the codebase (backend, frontend, Helm
-values, operator). Track this in a dedicated issue.
-
-## Code Style
-
-- Python 3.11+, `uv` package manager
-- Pre-commit hooks: `pre-commit install`
 
 ## DCO Sign-Off (Mandatory)
 
@@ -225,26 +96,12 @@ git rebase --signoff main
 
 Task lists can be shared or session-specific:
 
-### Shared task list (collaboration/handoff)
-
 ```bash
-CLAUDE_CODE_TASK_LIST_ID=rossoctl-shared claude
+CLAUDE_CODE_TASK_LIST_ID=rossoctl-shared claude    # shared
+CLAUDE_CODE_TASK_LIST_ID=docs-cleanup claude       # isolated
 ```
 
-All sessions using the same ID see the same tasks.
-
-### Separate task lists (parallel work)
-
-```bash
-# Each session gets its own isolated task list
-CLAUDE_CODE_TASK_LIST_ID=hcp-cleanup claude    # Terminal 1
-CLAUDE_CODE_TASK_LIST_ID=phoenix-oauth claude  # Terminal 2
-```
-
-### Default behavior
-
-Without the env var, each session uses an ephemeral task list that doesn't
-persist.
+Without the env var, each session uses an ephemeral task list.
 
 ## Commit Attribution Policy
 
@@ -254,13 +111,6 @@ Instead, use `Assisted-By` to acknowledge AI assistance without inflating contri
     Assisted-By: Claude (Anthropic AI) <noreply@anthropic.com>
 
 Never add `Co-authored-by`, `Made-with`, or similar trailers that GitHub parses as co-authorship.
-
-A `commit-msg` hook in `scripts/hooks/commit-msg` enforces this automatically.
-Install it via pre-commit:
-
-```sh
-pre-commit install --hook-type pre-commit --hook-type commit-msg
-```
 
 ## PR Description Attribution
 
@@ -274,10 +124,7 @@ The work is the developer's; Claude Code assists. This applies to:
 
 ## Documentation
 
-- [Installation Guide](docs/operate/install-kubernetes.md)
-- [Components](docs/concepts/core/architecture.md)
-- [AI Ops / Claude Code](docs/_internal/developer/README.md)
-- [Demos](docs/resources.md)
-- [AuthBridge Demos](https://github.com/rossoctl/cortex/blob/main/authbridge/demos/README.md) — Zero-trust agent demos (weather agent, github issue, webhook, multi-target) in cortex
-- [Skills and Patterns](docs/concepts/experiments/skills.md)
-- [SVG Diagram Style Guide](docs/_internal/svg-diagram-style-guide.md) — palette and structure conventions for the hand-authored diagrams in `docs/images/`; read before creating or editing one
+- [Demos and resources](docs/resources.md)
+- [Data governance](docs/data-governance/README.md)
+- [Glossary](docs/reference/glossary.md)
+- [AuthBridge Demos](https://github.com/rossoctl/cortex/blob/main/authbridge/demos/README.md) — zero-trust agent demos in cortex

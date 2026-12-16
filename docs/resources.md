@@ -11,12 +11,12 @@ Each demonstration is a complete example that you can run.
 | Demonstration | What it shows |
 | --- | --- |
 | [Weather agent](https://github.com/rossoctl/cortex/tree/main/authbridge/demos/weather-agent) | An agent and a tool, deployed from the web console, with token exchange between them. Start with this one. |
-| [Intent-based access](https://github.com/rossoctl/cortex/tree/main/authbridge/demos/ibac) | An agent reads a poisoned email and tries to send data to an external server. See [Intent-based access](concepts/experiments/intent-based-access.md). |
-| [Tool validation](https://github.com/rossoctl/cortex/blob/main/authbridge/demos/finance-sparc) | An agent invents a transaction identifier. See [Tool call validation](concepts/experiments/tool-validation.md). |
-| [Context compaction](https://github.com/rossoctl/cortex/tree/main/authbridge/demos/context-guru) | Tool output that is larger than the context window of the model. See [Context compaction](concepts/experiments/context-compaction.md). |
+| [Intent-based access](https://github.com/rossoctl/cortex/tree/main/authbridge/demos/ibac) | An agent reads a poisoned email and tries to send data to an external server. See [Intent-based access](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/intent-based-access.md). |
+| [Tool validation](https://github.com/rossoctl/cortex/blob/main/authbridge/demos/finance-sparc) | An agent invents a transaction identifier. See [Tool call validation](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/tool-validation.md). |
+| [Context compaction](https://github.com/rossoctl/cortex/tree/main/authbridge/demos/context-guru) | Tool output that is larger than the context window of the model. See [Context compaction](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/context-compaction.md). |
 
 The weather agent demonstration needs a Kubernetes cluster. See
-[Quickstart on Kubernetes](get-started/kubernetes.md).
+[Quickstart on Kubernetes](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/get-started/kubernetes.md).
 
 ## Example agents and tools
 
@@ -50,7 +50,7 @@ core or experimental.
 ## Releases
 
 - [Releases and release notes](https://github.com/rossoctl/rossoctl/releases)
-- [Concepts](concepts/index.md) gives the status of each feature in the current release.
+- [Concepts](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/index.md) gave the status of each feature in the final release.
 
 ## Read and watch
 

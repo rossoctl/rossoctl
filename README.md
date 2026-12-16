@@ -32,7 +32,7 @@ projects, with links to the repositories that carry the details.
   [v0.9.0 release](https://github.com/rossoctl/rossoctl/releases/tag/v0.9.0),
   the final platform snapshot, and the
   [operator repository](https://github.com/rossoctl/operator) (archived)
-- Straight to the commands → [Quickstart on Kubernetes](./docs/get-started/kubernetes.md)
+- Straight to the commands → [Quickstart on Kubernetes](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/get-started/kubernetes.md) (v0.9.0 snapshot)
 
 ## Documentation
 
@@ -40,8 +40,8 @@ Full documentation is at [rossoctl.dev/docs](https://rossoctl.dev/docs/).
 
 | Topic | Link |
 |-------|------|
-| **Get started on your laptop** | [Quickstart — laptop](./docs/get-started/laptop.md) (no Kubernetes) |
-| **Get started on Kubernetes** | [Quickstart — Kubernetes](./docs/get-started/kubernetes.md) |
+| **Get started on your laptop** | [Quickstart — laptop](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/get-started/laptop.md) (v0.9.0 snapshot; today, start with [cortex](https://github.com/rossoctl/cortex)) |
+| **Get started on Kubernetes** | [Quickstart — Kubernetes](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/get-started/kubernetes.md) (v0.9.0 snapshot) |
 | **What is ready, what is an experiment** | [Concepts](./docs/concepts/index.md) |
 | **Architecture** | [Architecture](./docs/concepts/core/architecture.md) |
 | **Bring your own agent** | [Bring your own agent](./docs/workloads/bring-your-own-agent.md) |

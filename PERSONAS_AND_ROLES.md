@@ -2,6 +2,13 @@
 
 # Rossoctl Project Personas and Roles Documentation
 
+> **Historical note (2026-12):** the Rossoctl platform reached its final state
+> in the [v0.9.0 release](https://github.com/rossoctl/rossoctl/releases/tag/v0.9.0).
+> Repository paths and installer commands in this document refer to that
+> snapshot; browse them on the
+> [`archive/platform` branch](https://github.com/rossoctl/rossoctl/tree/archive/platform).
+> The persona definitions remain the org-level reference.
+
 This document outlines the core personas that the Rossoctl platform serves across its repository ecosystem.
 
 ## Overview
