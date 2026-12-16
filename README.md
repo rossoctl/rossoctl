@@ -25,9 +25,13 @@ For context & governance, automation, and the other repositories under the umbre
 
 ### This repository
 
-This repository is the **agentic platform installer for Kubernetes**: the installer, the web console, and the documentation for the Rossoctl platform.
+This repository holds the **organization-level documentation** for the Rossoctl
+projects, with links to the repositories that carry the details.
 
-- What the platform provides and how to install it → **[The Rossoctl platform installer](./INSTALLER.md)**
+- What the platform provided and how it was installed → see the
+  [v0.9.0 release](https://github.com/rossoctl/rossoctl/releases/tag/v0.9.0),
+  the final platform snapshot, and the
+  [operator repository](https://github.com/rossoctl/operator) (archived)
 - Straight to the commands → [Quickstart on Kubernetes](./docs/get-started/kubernetes.md)
 
 ## Documentation

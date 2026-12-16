@@ -14,7 +14,7 @@ Closes #
 
 ## Checklist
 
-Complete the items for your tier. See [FEATURE_ACCEPTANCE.md](../FEATURE_ACCEPTANCE.md).
+Complete the items for your tier. See [FEATURE_ACCEPTANCE.md](https://github.com/rossoctl/rossoctl/blob/v0.9.0/FEATURE_ACCEPTANCE.md).
 
 ### Pillar 1 — Code quality (all tiers)
 
