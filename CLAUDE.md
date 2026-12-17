@@ -64,6 +64,17 @@ this repository as plugins from the `rossoctl-agent-skills` marketplace (see
 
 See [docs/concepts/experiments/skills.md](docs/concepts/experiments/skills.md) for the skill index and [docs/_internal/developer/README.md](docs/_internal/developer/README.md) for Claude Code workflows.
 
+**How plugins load here:**
+
+- `.claude/settings.json` registers the `rossoctl-agent-skills` marketplace and
+  enables its plugins. A plugin enabled in project settings is NOT
+  auto-installed: run `/plugin install <name>@rossoctl-agent-skills` once per
+  clone (the `/plugin` Errors tab shows the command if a skill is missing).
+- `autoUpdate` is on for the marketplace: a merge to `rossoctl/agent-skills`
+  main refreshes the skill instructions in every session here. That is the
+  intended single-source-of-truth behavior; turn it off in `/plugin` if you
+  want pinned skills.
+
 ## HyperShift Cluster Access
 
 HyperShift hosted cluster kubeconfigs are stored at:

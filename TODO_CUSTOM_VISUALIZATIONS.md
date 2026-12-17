@@ -56,7 +56,7 @@ already has the auth middleware to obtain tokens.
 
 - MLflow is deployed via Helm chart with mlflow-oidc-auth plugin
 - Auth flows documented in `docs/auth/keycloak-patterns.md`
-- `auth:mlflow-oidc-auth` skill covers the OIDC setup
+- `auth-mlflow-oidc-auth` skill covers the OIDC setup
 - OpenTelemetry Collector sends traces to MLflow via OTLP with OAuth2 client credentials
 - Traces have GenAI semantic convention attributes (model, tokens, etc.)
 
@@ -210,7 +210,7 @@ proxy metrics) requires matching on:
 1. **Kiali API graph data format** — What attributes are in the graph response?
    Document the JSON schema for nodes and edges.
 2. **MLflow trace span attributes** — What GenAI semantic convention attributes
-   are set by the OpenTelemetry instrumentation? See `genai:semantic-conventions` skill.
+   are set by the OpenTelemetry instrumentation? See `genai-semantic-conventions` skill.
 3. **Timestamp alignment** — Kiali uses Prometheus metrics with configurable time ranges.
    MLflow traces have start/end timestamps. How to align them?
 4. **Service name mapping** — Do trace service names match Kiali service names?
@@ -251,10 +251,10 @@ Correlation:
 
 ### 6.1 Prerequisites
 
-- HyperShift cluster with Rossoctl deployed (use `hypershift:cluster` skill)
+- HyperShift cluster with Rossoctl deployed (use `hypershift-cluster` skill)
 - MLflow with traces from agent interactions
 - Kiali with mesh traffic visible
-- Ask for hosted cluster access first: `/tdd:hypershift`
+- Ask for hosted cluster access first: `/tdd-hypershift`
 
 ### 6.2 New Worktree
 
@@ -276,7 +276,7 @@ git worktree add .worktrees/custom-viz -b feat/custom-visualizations
 
 ### 6.4 TDD Workflow
 
-Use `/tdd:hypershift` for iterative development:
+Use `/tdd-hypershift` for iterative development:
 1. Write backend endpoint
 2. Test with curl against the cluster
 3. Write UI component

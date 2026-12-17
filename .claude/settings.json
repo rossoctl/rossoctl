@@ -153,8 +153,6 @@
       "Bash(npm:*)",
       "Bash(python:*)",
       "Bash(python3:*)",
-      "Bash(python3 .claude/scripts/session-analytics.py *)",
-      "Bash(python3 */session-analytics.py *)",
       "Bash(pip install:*)",
       "Bash(uv sync:*)",
       "Bash(uv lock:*)",
@@ -206,7 +204,10 @@
   },
   "extraKnownMarketplaces": {
     "rossoctl-agent-skills": {
-      "source": "rossoctl/agent-skills",
+      "source": {
+        "source": "github",
+        "repo": "rossoctl/agent-skills"
+      },
       "autoUpdate": true
     }
   },
