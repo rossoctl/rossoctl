@@ -10,12 +10,12 @@ We can't wait to collaborate with you!
 
 ### Developer's Guide
 
-Please follow our [Developer's Guide](./docs/_internal/dev-guide.md) where you can find comprehensive instructions
+Please follow our [Developer's Guide](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/_internal/dev-guide.md) (v0.9.0 snapshot) where you can find comprehensive instructions
 for common development operations.
 
 ### Prerequisites
 
-Follow [installation](./docs/operate/install-kubernetes.md) instructions.
+Follow [installation](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/operate/install-kubernetes.md) instructions.
 
 ### Issues
 
@@ -54,7 +54,7 @@ The pull request template has been designed to assist you in communicating this 
 
 Smaller pull requests are typically easier to review and merge than larger ones. If your pull request is big, it is always recommended to collaborate with the maintainers to find the best way to divide it.
 
-See the [making PR](./docs/_internal/dev-guide.md#making-a-pr) document for detailed instructions.
+See the [making PR](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/_internal/dev-guide.md#making-a-pr) document for detailed instructions.
 
 Before a feature is accepted into a release it must meet the project's
 [Feature Acceptance Standard](https://github.com/rossoctl/rossoctl/blob/v0.9.0/FEATURE_ACCEPTANCE.md), a tiered bar covering code
@@ -63,7 +63,7 @@ request template walks you through the applicable checklist.
 
 ## Releasing
 
-Maintainers: see the [Releasing Guide](./docs/_internal/releasing.md) for how to create
+Maintainers: see the [Releasing Guide](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/_internal/releasing.md) for how to create
 tags, pre-releases, and stable (GA) releases across the Rossoctl organization.
 
 ## Contributing Documentation
@@ -107,7 +107,7 @@ Files that are not pages:
 | Content | Location |
 | --- | --- |
 | Screenshots, and diagrams from draw.io | `docs/images/` |
-| Hand-authored SVG diagrams | `docs/images/`. See [SVG diagram style guide](./docs/_internal/svg-diagram-style-guide.md). |
+| Hand-authored SVG diagrams | `docs/images/`. See [SVG diagram style guide](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/_internal/svg-diagram-style-guide.md). |
 | Mermaid source, and the generated PNG | `docs/diagrams/`. See [Diagrams](#diagrams). |
 | A term that more than one page uses | `docs/reference/glossary.md` |
 
@@ -330,9 +330,9 @@ sidebar_position: <n>
 
 When adding diagrams to the documentation, please place them in the appropriate location:
 
-- **General images and architecture diagrams**: Place PNG, JPG, or other image files in [`docs/images/`](./docs/images/). This includes architecture diagrams, screenshots, QR codes, and other visual assets used across the documentation. We recommend using [draw.io](https://draw.io) for generating diagrams so they can be easily edited in the future.
+- **General images and architecture diagrams**: Place PNG, JPG, or other image files in [`docs/images/`](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/images/) (v0.9.0 snapshot). This includes architecture diagrams, screenshots, QR codes, and other visual assets used across the documentation. We recommend using [draw.io](https://draw.io) for generating diagrams so they can be easily edited in the future.
 
-- **Mermaid sequence diagrams**: Place Mermaid source files (`.mmd`) in [`docs/diagrams/`](./docs/diagrams/) and generate PNG versions in [`docs/diagrams/images/png/`](./docs/diagrams/images/png/). See the [diagrams README](./docs/diagrams/README.md) for instructions on generating diagram images from Mermaid source files.
+- **Mermaid sequence diagrams**: Place Mermaid source files (`.mmd`) in [`docs/diagrams/`](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/diagrams/) (v0.9.0 snapshot) and generate PNG versions in [`docs/diagrams/images/png/`](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/diagrams/images/png/). See the [diagrams README](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/diagrams/README.md) for instructions on generating diagram images from Mermaid source files.
 
 When referencing diagrams in documentation, use relative paths from the documentation file location (e.g., `./images/rossoctl-architecture.drawio.png` or `../diagrams/images/png/01-user-authentication-flow.png`).
 
@@ -376,7 +376,7 @@ so open each target and confirm it by hand.
 - [FEATURE_ACCEPTANCE.md](https://github.com/rossoctl/rossoctl/blob/v0.9.0/FEATURE_ACCEPTANCE.md) gives the documentation requirement for each
   tier, in Pillar 2.
 - [PERSONAS_AND_ROLES.md](./PERSONAS_AND_ROLES.md) gives each reader.
-- [SVG diagram style guide](./docs/_internal/svg-diagram-style-guide.md) gives the rules for a hand-authored diagram.
+- [SVG diagram style guide](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/_internal/svg-diagram-style-guide.md) gives the rules for a hand-authored diagram.
 - The `meta:write-docs` skill gives these rules to a coding agent.
 - The `docs:review` skill reviews a documentation pull request.
 

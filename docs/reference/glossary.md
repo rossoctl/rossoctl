@@ -23,7 +23,7 @@ capabilities and the skills of an agent. It can contain a signature. Rossoctl us
 ## AgentCard
 
 The Kubernetes resource that stores an agent card, and the result of each signature check and identity
-check. See [Custom resources](custom-resources.md#agentcard).
+check. See [Custom resources](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/reference/custom-resources.md#agentcard).
 
 ## Agent context
 
@@ -41,7 +41,7 @@ RossoCortex reads. It is not `rossoctl`, which is the CLI for a cluster. See
 
 The Kubernetes resource that adds a workload to the platform. When you create this resource, a standard
 Deployment becomes a Rossoctl agent or a Rossoctl tool. See
-[Custom resources](custom-resources.md#agentruntime).
+[Custom resources](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/reference/custom-resources.md#agentruntime).
 
 ## Alpha
 
@@ -97,7 +97,7 @@ The external processing filter of Envoy. RossoCortex uses it to add its Go logic
 
 A setting in the `rossoctl-feature-gates` ConfigMap. It applies to the whole cluster. A namespace cannot
 replace it, and a workload cannot replace it. See
-[Custom resources](custom-resources.md#configuration-layers).
+[Custom resources](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/reference/custom-resources.md#configuration-layers).
 
 ## IBAC
 
