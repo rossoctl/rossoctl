@@ -155,7 +155,7 @@ echo "🎉 All diagrams generated successfully!"
 
 These diagrams are referenced in the main documentation:
 - **[Identity Guide](../security/authbridge.md)** - Complete authentication guide with embedded diagrams
-- **[Token Exchange Examples](../../rossoctl/examples/identity/token_exchange.md)** - Detailed implementation examples
+- **[Token Exchange Examples](https://github.com/rossoctl/rossoctl/blob/v0.9.0/rossoctl/examples/identity/token_exchange.md)** - Detailed implementation examples
 
 ## Related Documentation
 - **[Personas and Roles](../../PERSONAS_AND_ROLES.md)** - Developer, operator, and end user personas
