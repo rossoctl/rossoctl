@@ -20,11 +20,11 @@ so the risk is much lower.
 You cannot reduce a cost that you did not measure. On your computer, one command is sufficient:
 
 ```bash
-curl -fsSL https://www.rossoctl.dev/cortex/install.sh \
-  | sh -s -- --claude-code
+curl -fsSL https://www.rossoctl.dev/cortex/install.sh | sh
 ```
 
-Then run `agentop observe` in one terminal and your agent in a second terminal. Each model call, tool call and
+Then run `agentop configure claude-code enable` one time to connect your agent. Then run
+`agentop observe` in one terminal and your agent in a second terminal. Each model call, tool call and
 agent message appears as it happens. See [Quickstart on a laptop](../../get-started/laptop.md).
 
 In a cluster, the same data goes to your trace store. See

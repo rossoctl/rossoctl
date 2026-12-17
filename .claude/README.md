@@ -1,6 +1,6 @@
 # Claude Code Configuration
 
-See [skills/README.md](skills/README.md) for the complete skills reference with workflow diagrams.
+The skills live in [rossoctl/agent-skills](https://github.com/rossoctl/agent-skills); see its [skills README](https://github.com/rossoctl/agent-skills/blob/main/skills/README.md) for the complete reference with workflow diagrams.
 
 ## Files
 

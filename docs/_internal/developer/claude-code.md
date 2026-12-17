@@ -256,18 +256,18 @@ claude
 # Inside the Claude Code session, invoke skills:
 > /tdd https://github.com/rossoctl/rossoctl/issues/123
 > /rca https://github.com/rossoctl/rossoctl/actions/runs/12345
-> /k8s:health
-> /git:worktree my-feature origin/my-feature-branch
+> /k8s:k8s-health
+> /git:git-worktree my-feature origin/my-feature-branch
 ```
 
 | Skill | Purpose | Entry Point |
 |-------|---------|-------------|
 | `/tdd` | Test-driven development | Issue URL, PR URL, or local task |
 | `/rca` | Root cause analysis | CI failure URL or local investigation |
-| `/git:worktree` | Parallel development | Create isolated worktrees |
-| `/k8s:health` | Platform health check | Verify cluster state |
-| `/k8s:pods` | Debug pod issues | Crashes, failures, networking |
-| `/k8s:logs` | Query component logs | Search for errors |
+| `/git:git-worktree` | Parallel development | Create isolated worktrees |
+| `/k8s:k8s-health` | Platform health check | Verify cluster state |
+| `/k8s:k8s-pods` | Debug pod issues | Crashes, failures, networking |
+| `/k8s:k8s-logs` | Query component logs | Search for errors |
 
 ## TDD Workflow (`/tdd`)
 
@@ -285,9 +285,9 @@ The TDD skill has three entry points and auto-selects the right sub-skill based 
 
 | Sub-Skill | When Used | Environment |
 |-----------|-----------|-------------|
-| `tdd:ci` | Final validation, CI-driven iteration | No cluster needed |
-| `tdd:kind` | Fast local feedback, reproduce Kind CI failures | Local Kind cluster |
-| `tdd:hypershift` | Full cluster debugging, real OpenShift features | HyperShift cluster |
+| `tdd:tdd-ci` | Final validation, CI-driven iteration | No cluster needed |
+| `tdd:tdd-kind` | Fast local feedback, reproduce Kind CI failures | Local Kind cluster |
+| `tdd:tdd-hypershift` | Full cluster debugging, real OpenShift features | HyperShift cluster |
 
 ### Example: Fix a CI Failure from an Issue
 
@@ -300,7 +300,7 @@ Claude Code will:
 2. Research the codebase for relevant code
 3. Create a worktree from upstream/main
 4. Enter the TDD loop: implement, test, commit, push, wait for CI
-5. Escalate to `tdd:hypershift` if CI fails 3+ times
+5. Escalate to `tdd:tdd-hypershift` if CI fails 3+ times
 
 ### Example: Fix a Failing PR
 
@@ -323,10 +323,10 @@ Claude Code will:
 Claude Code will:
 1. Plan the implementation
 2. Create a worktree
-3. Use `tdd:kind` for fast local iteration
-4. Move to `tdd:ci` when local tests pass
+3. Use `tdd:tdd-kind` for fast local iteration
+4. Move to `tdd:tdd-ci` when local tests pass
 
-### Iteration Levels (tdd:kind)
+### Iteration Levels (tdd-kind)
 
 | Level | Speed | When |
 |-------|-------|------|
@@ -334,7 +334,7 @@ Claude Code will:
 | Level 2: Reinstall + test | Medium | Helm values or chart changes |
 | Level 3: Full cluster recreate | Slow | Cluster is broken or major changes |
 
-### Iteration Levels (tdd:hypershift)
+### Iteration Levels (tdd-hypershift)
 
 | Level | Speed | When |
 |-------|-------|------|
@@ -359,9 +359,9 @@ The RCA skill systematically investigates failures. It auto-selects the right su
 
 | Sub-Skill | When Used | Resources |
 |-----------|-----------|-----------|
-| `rca:ci` | CI failure, no cluster available | CI logs and artifacts only |
-| `rca:kind` | Kind E2E failure | Local Kind cluster |
-| `rca:hypershift` | Inconclusive CI analysis, need live inspection | HyperShift cluster |
+| `rca:rca-ci` | CI failure, no cluster available | CI logs and artifacts only |
+| `rca:rca-kind` | Kind E2E failure | Local Kind cluster |
+| `rca:rca-hypershift` | Inconclusive CI analysis, need live inspection | HyperShift cluster |
 
 ### Example: Investigate a CI Failure
 
@@ -376,7 +376,7 @@ Claude Code will:
 4. **Verify**: Search for patterns matching specific issue types
 5. **Document**: Root cause with evidence and prevention strategy
 
-If CI logs are insufficient, escalates to `rca:hypershift` for live cluster inspection.
+If CI logs are insufficient, escalates to `rca:rca-hypershift` for live cluster inspection.
 
 ### Example: Debug a Kind Test Failure
 
@@ -395,35 +395,35 @@ Claude Code will:
 After RCA identifies the root cause, it hands off to TDD for the fix:
 
 ```
-RCA finds root cause -> /tdd:ci (commit fix, push, wait for CI)
-                     -> /tdd:kind (fix locally first)
-                     -> /tdd:hypershift (fix on live cluster)
+RCA finds root cause -> /tdd:tdd-ci (commit fix, push, wait for CI)
+                     -> /tdd:tdd-kind (fix locally first)
+                     -> /tdd:tdd-hypershift (fix on live cluster)
 ```
 
 ## Other Useful Skills
 
-### Cluster Health (`/k8s:health`)
+### Cluster Health (`/k8s:k8s-health`)
 
 Quick platform health check across all components:
 
 ```
-/k8s:health
+/k8s:k8s-health
 ```
 
-### Pod Debugging (`/k8s:pods`)
+### Pod Debugging (`/k8s:k8s-pods`)
 
 Debug pod crashes, failures, and networking:
 
 ```
-/k8s:pods
+/k8s:k8s-pods
 ```
 
-### Git Worktrees (`/git:worktree`)
+### Git Worktrees (`/git:git-worktree`)
 
 Create isolated worktrees for parallel development:
 
 ```
-/git:worktree my-feature origin/my-feature-branch
+/git:git-worktree my-feature origin/my-feature-branch
 ```
 
 ## How Rossoctl Makes Vibe Coding Safe
@@ -502,7 +502,7 @@ claude
 claude
 ```
 
-Each session creates and manages worktrees via `/git:worktree`. Worktrees provide full isolation - separate branches, separate builds, separate clusters. Multiple Claude sessions can work on different worktrees simultaneously without interfering with each other.
+Each session creates and manages worktrees via `/git:git-worktree`. Worktrees provide full isolation - separate branches, separate builds, separate clusters. Multiple Claude sessions can work on different worktrees simultaneously without interfering with each other.
 
 ### 2. Sandbox Clusters
 
@@ -641,4 +641,4 @@ Without `--max-iterations` or `--completion-promise`, the loop runs indefinitely
 - [Kind Development Guide](./kind.md) - Local development with Kind
 - [HyperShift Development Guide](./hypershift.md) - OpenShift on AWS
 - [Script Reference](../../../.github/scripts/local-setup/README.md) - All deployment and testing scripts
-- [Skills Index](../../../.claude/skills/README.md) - Complete skill tree and workflow diagrams
+- [Skills Index](https://github.com/rossoctl/agent-skills/blob/main/skills/README.md) - Complete skill tree and workflow diagrams

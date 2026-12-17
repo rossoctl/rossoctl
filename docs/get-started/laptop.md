@@ -17,22 +17,22 @@ This procedure needs approximately 5 minutes.
 You need:
 
 - macOS or Linux, on amd64 or arm64.
-- An agent. The installer configures [Claude Code](https://claude.com/claude-code) for you. Any agent
-  operates. See [Other agents](#other-agents).
+- An agent. One command connects [Claude Code](https://claude.com/claude-code), as Step 2 shows. Any
+  agent operates. See [Other agents](#other-agents).
 
 ## Step 1: install the program
 
-<!-- This install command is duplicated in the Cortex repository README:
-     rossoctl/cortex -> README.md ("Quick start").
-     Change both, or they drift - the --ref wording already did once. -->
+<!-- Steps 1 and 2 duplicate the install and configure commands in the Cortex
+     repository README: rossoctl/cortex -> README.md ("Quick start").
+     That README is the master. Change it first, then match it here, or they
+     drift - the --ref wording and the --claude-code flag each did once. -->
 
 ```bash
-curl -fsSL https://www.rossoctl.dev/cortex/install.sh \
-  | sh -s -- --claude-code
+curl -fsSL https://www.rossoctl.dev/cortex/install.sh | sh
 ```
 
-The script asks for your permission before it changes the settings of Claude Code. It then runs
-RossoCortex as a background service. The service restarts after a failure and after you sign in again.
+The script runs RossoCortex as a background service. The service restarts after a failure and after
+you sign in again.
 
 :::note
 The script at this address runs the copy from the most recent release, so the command does not run
@@ -46,7 +46,18 @@ covers a certificate that your agent does not trust, a port that another program
 that does not start. If your condition is not there, go to [Give feedback](#give-feedback) — a pasted
 error is exactly what the form asks for.
 
-## Step 2: watch the traffic
+## Step 2: connect your agent
+
+In a new terminal, connect Claude Code to RossoCortex:
+
+```bash
+agentop configure claude-code enable
+```
+
+You run this command one time. It asks for your permission before it changes the settings of Claude
+Code. For a different agent, read [Other agents](#other-agents).
+
+## Step 3: watch the traffic
 
 Open two terminals. In the first terminal, run the viewer:
 
@@ -70,7 +81,7 @@ the filter matches, read [Read the numbers](reading-the-numbers.md#watch-a-sessi
 RossoCortex reads this traffic. It does not change the traffic until you enable a plugin that changes
 it.
 
-## Step 3: read the numbers
+## Step 4: read the numbers
 
 Each session shows a token count and a cost. To learn what each number means, and how to act on it,
 read [Read the numbers](reading-the-numbers.md).

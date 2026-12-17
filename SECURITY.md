@@ -60,4 +60,4 @@ This project implements several security controls:
 
 For deployment security configuration, see:
 - [Installation Guide](docs/operate/install-kubernetes.md) - Installation and security setup
-- [deployments/envs/](deployments/envs/) - Environment-specific configurations
+- [deployments/envs/](https://github.com/rossoctl/rossoctl/tree/v0.9.0/deployments/envs/) - Environment-specific configurations

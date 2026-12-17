@@ -1,9 +1,6 @@
 
 # Rossoctl
 
-[![CI](https://github.com/rossoctl/rossoctl/actions/workflows/ci.yaml/badge.svg)](https://github.com/rossoctl/rossoctl/actions/workflows/ci.yaml)
-[![E2E K8s 1.35.0 (Kind)](https://github.com/rossoctl/rossoctl/actions/workflows/e2e-kind.yaml/badge.svg)](https://github.com/rossoctl/rossoctl/actions/workflows/e2e-kind.yaml)
-[![E2E OCP 4.20.21 (HyperShift)](https://github.com/rossoctl/rossoctl/actions/workflows/e2e-hypershift.yaml/badge.svg)](https://github.com/rossoctl/rossoctl/actions/workflows/e2e-hypershift.yaml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/rossoctl/rossoctl/badge)](https://scorecard.dev/viewer/?uri=github.com/rossoctl/rossoctl)
 [![GitHub Release](https://img.shields.io/github/v/release/rossoctl/rossoctl)](https://github.com/rossoctl/rossoctl/releases/latest)
 [![License](https://img.shields.io/github/license/rossoctl/rossoctl)](LICENSE)
@@ -25,9 +22,13 @@ For context & governance, automation, and the other repositories under the umbre
 
 ### This repository
 
-This repository is the **agentic platform installer for Kubernetes**: the installer, the web console, and the documentation for the Rossoctl platform.
+This repository holds the **organization-level documentation** for the Rossoctl
+projects, with links to the repositories that carry the details.
 
-- What the platform provides and how to install it → **[The Rossoctl platform installer](./INSTALLER.md)**
+- What the platform provided and how it was installed → see the
+  [v0.9.0 release](https://github.com/rossoctl/rossoctl/releases/tag/v0.9.0),
+  the final platform snapshot, and the
+  [operator repository](https://github.com/rossoctl/operator) (archived)
 - Straight to the commands → [Quickstart on Kubernetes](./docs/get-started/kubernetes.md)
 
 ## Documentation

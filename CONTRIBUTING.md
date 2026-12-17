@@ -57,7 +57,7 @@ Smaller pull requests are typically easier to review and merge than larger ones.
 See the [making PR](./docs/_internal/dev-guide.md#making-a-pr) document for detailed instructions.
 
 Before a feature is accepted into a release it must meet the project's
-[Feature Acceptance Standard](./FEATURE_ACCEPTANCE.md), a tiered bar covering code
+[Feature Acceptance Standard](https://github.com/rossoctl/rossoctl/blob/v0.9.0/FEATURE_ACCEPTANCE.md), a tiered bar covering code
 quality, documentation, demonstrated value, and environment portability. The pull
 request template walks you through the applicable checklist.
 
@@ -71,7 +71,7 @@ tags, pre-releases, and stable (GA) releases across the Rossoctl organization.
 Documentation improvements are always welcome! This section is the authoritative standard for the
 pages under `docs/`. It is for a code contributor and for a documentation contributor.
 
-A documentation-only change is Tier 0 in the [Feature Acceptance Standard](./FEATURE_ACCEPTANCE.md).
+A documentation-only change is Tier 0 in the [Feature Acceptance Standard](https://github.com/rossoctl/rossoctl/blob/v0.9.0/FEATURE_ACCEPTANCE.md).
 
 A coding agent reads the same rules through the `meta:write-docs` skill. The skill points to this
 section. Change this section first, and the agent follows.
@@ -367,13 +367,13 @@ so open each target and confirm it by hand.
 - [ ] Each code block has a language tag, and each command runs.
 - [ ] `markdownlint-cli2` reports 0 issues.
 - [ ] The pull request states the tier. A documentation-only change is Tier 0. See
-      [FEATURE_ACCEPTANCE.md](./FEATURE_ACCEPTANCE.md).
+      [FEATURE_ACCEPTANCE.md](https://github.com/rossoctl/rossoctl/blob/v0.9.0/FEATURE_ACCEPTANCE.md).
 - [ ] Each commit has a DCO sign-off: `git commit -s`.
 
 ### Related pages
 
 - [Pull Requests](#pull-requests) gives the pull request process.
-- [FEATURE_ACCEPTANCE.md](./FEATURE_ACCEPTANCE.md) gives the documentation requirement for each
+- [FEATURE_ACCEPTANCE.md](https://github.com/rossoctl/rossoctl/blob/v0.9.0/FEATURE_ACCEPTANCE.md) gives the documentation requirement for each
   tier, in Pillar 2.
 - [PERSONAS_AND_ROLES.md](./PERSONAS_AND_ROLES.md) gives each reader.
 - [SVG diagram style guide](./docs/_internal/svg-diagram-style-guide.md) gives the rules for a hand-authored diagram.
