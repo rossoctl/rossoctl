@@ -76,7 +76,7 @@ curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stabl
 sudo install kubectl /usr/local/bin/
 
 # Kind
-curl -Lo ./kind https://kind.sigs.k8s.io/dl/latest/kind:kind-linux-amd64
+curl -Lo ./kind https://kind.sigs.k8s.io/dl/latest/kind-linux-amd64
 sudo install kind /usr/local/bin/
 
 # Helm
@@ -85,7 +85,7 @@ curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 # GitHub CLI
 sudo mkdir -p -m 755 /etc/apt/keyrings
 wget -qO- https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github:github-cli.list > /dev/null
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
 sudo apt-get update && sudo apt-get install -y gh jq python3.11 python3.11-venv pre-commit
 
 # Claude Code
@@ -115,7 +115,7 @@ curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stabl
 sudo install kubectl /usr/local/bin/
 
 # Kind
-curl -Lo ./kind https://kind.sigs.k8s.io/dl/latest/kind:kind-linux-amd64
+curl -Lo ./kind https://kind.sigs.k8s.io/dl/latest/kind-linux-amd64
 sudo install kind /usr/local/bin/
 
 # Helm
@@ -195,7 +195,7 @@ HyperShift uses scoped credentials created during one-time setup:
 source .env.rossoctl-hypershift-custom
 
 # Hosted cluster kubeconfig is at:
-export KUBECONFIG=~/clusters/hcp/rossoctl:rossoctl-hypershift-custom-$USER/auth/kubeconfig
+export KUBECONFIG=~/clusters/hcp/rossoctl-hypershift-custom-$USER/auth/kubeconfig
 ```
 
 The scoped credentials have limited permissions - they can create/destroy hosted clusters but cannot modify the management cluster or access other AWS resources.

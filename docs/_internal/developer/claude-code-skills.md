@@ -6,7 +6,7 @@ draft: true       # excluded from https://www.rossoctl.dev/
 
 Guide for developing, maintaining, and improving Claude Code skills for Rossoctl.
 The skills live in the [rossoctl/agent-skills](https://github.com/rossoctl/agent-skills)
-repository and load into this repository as plugins from the `rossoctl:rossoctl-agent-skills`
+repository and load into this repository as plugins from the `rossoctl-agent-skills`
 marketplace.
 
 ## Table of Contents
