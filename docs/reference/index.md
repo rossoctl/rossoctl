@@ -20,7 +20,7 @@ Some reference material is beside the code. These documents do not repeat it.
 | --- | --- |
 | The configuration of a RossoCortex plugin | [Plugin catalogue](https://github.com/rossoctl/cortex/blob/main/authbridge/docs/plugin-catalog.md) |
 | How to write a plugin | [Plugin tutorial](https://github.com/rossoctl/cortex/blob/main/authbridge/docs/plugin-tutorial.md) |
-| The Helm chart values | [`charts/rossoctl/values.yaml`](https://github.com/rossoctl/rossoctl/blob/main/charts/rossoctl) |
+| The Helm chart values | [`charts/rossoctl/values.yaml`](https://github.com/rossoctl/rossoctl/tree/v0.9.0/charts/rossoctl) |
 | The REST interface | The OpenAPI document of the backend. The [CLI reference](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/reference/cli.md) names the endpoint of each command. |
 | The A2A protocol | [a2a-protocol.org](https://a2a-protocol.org/latest/) |
 | The MCP protocol | [modelcontextprotocol.io](https://modelcontextprotocol.io) |
