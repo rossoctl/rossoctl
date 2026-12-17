@@ -8,12 +8,12 @@ sidebar_position: 5
 
 The [agent-to-agent protocol](https://a2a-protocol.org/latest/). It defines how an agent describes itself,
 and how two agents exchange a message or a task. An agent must use A2A to run on Rossoctl. See
-[Agents and tools](../concepts/core/agents-and-tools.md).
+[Agents and tools](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/core/agents-and-tools.md).
 
 ## Agent
 
 A container that uses the A2A protocol. Rossoctl does not control how the agent reasons. See
-[Bring your own agent](../workloads/bring-your-own-agent.md).
+[Bring your own agent](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/workloads/bring-your-own-agent.md).
 
 ## Agent card
 
@@ -23,30 +23,30 @@ capabilities and the skills of an agent. It can contain a signature. Rossoctl us
 ## AgentCard
 
 The Kubernetes resource that stores an agent card, and the result of each signature check and identity
-check. See [Custom resources](custom-resources.md#agentcard).
+check. See [Custom resources](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/reference/custom-resources.md#agentcard).
 
 ## Agent context
 
 Durable storage that belongs to an agent. It holds files, memory, knowledge or results. It is not the
 context window of a model. Context Service provides it. See
-[Agent context](../concepts/experiments/agent-context.md).
+[Agent context](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/agent-context.md).
 
 ## agentop
 
 The RossoCortex program for your computer. The `agentop observe` command shows the traffic that
 RossoCortex reads. It is not `rossoctl`, which is the CLI for a cluster. See
-[Quickstart on a laptop](../get-started/laptop.md).
+[Quickstart on a laptop](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/get-started/laptop.md).
 
 ## AgentRuntime
 
 The Kubernetes resource that adds a workload to the platform. When you create this resource, a standard
 Deployment becomes a Rossoctl agent or a Rossoctl tool. See
-[Custom resources](custom-resources.md#agentruntime).
+[Custom resources](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/reference/custom-resources.md#agentruntime).
 
 ## Alpha
 
 A maturity level. You can evaluate the feature. The behaviour and the interface will change. Do not depend
-on it. See [Concepts](../concepts/index.md#maturity-levels).
+on it. See [Concepts](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/index.md#maturity-levels).
 
 ## Ambient mesh
 
@@ -57,18 +57,18 @@ Rossoctl always installs.
 ## AuthBridge
 
 The identity and access control part of RossoCortex. It validates each token that arrives, and exchanges
-each token that leaves. See [AuthBridge](../security/authbridge.md).
+each token that leaves. See [AuthBridge](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/security/authbridge.md).
 
 ## Beta
 
 A maturity level. The feature operates and this site documents it. The configuration can change in a later
-release. See [Concepts](../concepts/index.md#maturity-levels).
+release. See [Concepts](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/index.md#maturity-levels).
 
 ## Context compaction
 
 A method that makes tool output smaller before a model reads it. A task with more output than the context
 window then completes. The plugin is `context-guru`. See
-[Context compaction](../concepts/experiments/context-compaction.md).
+[Context compaction](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/context-compaction.md).
 
 ## Core
 
@@ -87,7 +87,7 @@ to CPEX for the layer that combines the results of policy engines such as Cedar 
 ## Experiment
 
 A feature that is not ready for production use. Each experiment page gives the maturity level of the
-feature. See [Concepts](../concepts/index.md).
+feature. See [Concepts](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/index.md).
 
 ## Ext proc
 
@@ -97,7 +97,7 @@ The external processing filter of Envoy. RossoCortex uses it to add its Go logic
 
 A setting in the `rossoctl-feature-gates` ConfigMap. It applies to the whole cluster. A namespace cannot
 replace it, and a workload cannot replace it. See
-[Custom resources](custom-resources.md#configuration-layers).
+[Custom resources](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/reference/custom-resources.md#configuration-layers).
 
 ## IBAC
 
@@ -108,7 +108,7 @@ See [Intent-based access](#intent-based-access).
 A check that the SPIFFE identity that signed an agent card is the identity of the workload that the card
 describes. The default mode writes the result to the status. The strict mode starts a network isolation
 after a failure. See
-[Control plane](../concepts/core/control-plane.md#identity-binding).
+[Control plane](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/core/control-plane.md#identity-binding).
 
 ## Intent
 
@@ -119,7 +119,7 @@ access plugin compares each action with it.
 
 A method that denies an outbound action that does not match the most recent request of the user. A model
 makes the comparison. The plugin is `ibac`. See
-[Intent-based access](../concepts/experiments/intent-based-access.md).
+[Intent-based access](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/intent-based-access.md).
 
 ## JWKS
 
@@ -140,7 +140,7 @@ Rossoctl tool uses MCP on the `/mcp` endpoint.
 
 A proxy that gives each agent one address for all tools. It adds a prefix to each tool name, to prevent a
 conflict. Most authentication in the gateway is not implemented. See
-[MCP Gateway](../concepts/experiments/mcp-gateway.md).
+[MCP Gateway](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/mcp-gateway.md).
 
 ## MCPServerRegistration
 
@@ -155,18 +155,18 @@ stop the request. See the
 ## Ready
 
 A maturity level. Rossoctl enables the feature by default, tests cover it, and you can depend on it. See
-[Concepts](../concepts/index.md#maturity-levels).
+[Concepts](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/index.md#maturity-levels).
 
 ## RossoCortex
 
 The data plane of Rossoctl. It is a proxy between an agent and each external service, which are models,
 tools, users and other agents. It runs as a sidecar, as a local proxy or as a gateway. See
-[RossoCortex](../concepts/core/cortex.md).
+[RossoCortex](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/core/cortex.md).
 
 ## Sandbox
 
 A Kubernetes resource that gives an agent stronger isolation than a pod gives. Rossoctl uses the upstream
-agent-sandbox project. See [Sandboxes](../concepts/experiments/sandboxes.md).
+agent-sandbox project. See [Sandboxes](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/sandboxes.md).
 
 ## Shipwright
 
@@ -177,7 +177,7 @@ option.
 
 A reusable capability that contains instructions, scripts and configuration. The cluster holds it as a
 ConfigMap with the label `rossoctl.io/type=skill`. You give a skill to an agent instead of a copy of the
-instructions in a prompt. See [Skills](../concepts/experiments/skills.md).
+instructions in a prompt. See [Skills](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/skills.md).
 
 ## Skillberry store
 
@@ -197,7 +197,7 @@ The standard that Rossoctl uses for the identity of a workload. An identity has 
 ## SPIRE
 
 The program that implements SPIFFE. It issues and renews the identity of each workload. The `--with-spire`
-option installs it. See [Workload identity](../security/workload-identity.md).
+option installs it. See [Workload identity](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/security/workload-identity.md).
 
 ## SVID
 
@@ -209,23 +209,23 @@ for an HTTP interface. Both are short-lived and SPIRE renews both automatically.
 The method that [RFC 8693](https://tools.ietf.org/html/rfc8693) describes. It replaces the token of a user
 with a token that is valid only for one target. An agent can therefore act for a user without a credential
 of the target, and without more permissions than the user has. See
-[Identity and trust](../concepts/core/identity.md).
+[Identity and trust](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/core/identity.md).
 
 ## Tool
 
 A container that uses the MCP protocol. It makes functions, files and prompt templates available to an
-agent. See [Deploy a tool](../workloads/deploy-a-tool.md).
+agent. See [Deploy a tool](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/workloads/deploy-a-tool.md).
 
 ## Tool call validation
 
 A method that denies a tool call with an invented argument, or with an incorrect choice of tool. The plugin
-is `sparc`. See [Tool call validation](../concepts/experiments/tool-validation.md).
+is `sparc`. See [Tool call validation](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/tool-validation.md).
 
 ## Tool prune
 
 A plugin that removes the definition of each tool that an agent does not call. Those definitions are 4
 percent to 20 percent of the prompt on each turn. See
-[Cost control](../concepts/experiments/cost-control.md).
+[Cost control](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/cost-control.md).
 
 ## Tornjak
 
@@ -240,4 +240,4 @@ option sets it.
 
 The node-level proxy of the Istio ambient mesh. It gives mTLS between workloads. You must restart it after
 you suspend a computer for a long period. See
-[Troubleshooting](../operate/troubleshooting.md#a-cluster-returns-503-after-you-suspend-the-computer).
+[Troubleshooting](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/operate/troubleshooting.md#a-cluster-returns-503-after-you-suspend-the-computer).

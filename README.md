@@ -29,7 +29,7 @@ projects, with links to the repositories that carry the details.
   [v0.9.0 release](https://github.com/rossoctl/rossoctl/releases/tag/v0.9.0),
   the final platform snapshot, and the
   [operator repository](https://github.com/rossoctl/operator) (archived)
-- Straight to the commands → [Quickstart on Kubernetes](./docs/get-started/kubernetes.md)
+- Straight to the commands → [Quickstart on Kubernetes](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/get-started/kubernetes.md) (v0.9.0 snapshot)
 
 ## Documentation
 
@@ -37,19 +37,19 @@ Full documentation is at [rossoctl.dev/docs](https://rossoctl.dev/docs/).
 
 | Topic | Link |
 |-------|------|
-| **Get started on your laptop** | [Quickstart — laptop](./docs/get-started/laptop.md) (no Kubernetes) |
-| **Get started on Kubernetes** | [Quickstart — Kubernetes](./docs/get-started/kubernetes.md) |
-| **What is ready, what is an experiment** | [Concepts](./docs/concepts/index.md) |
-| **Architecture** | [Architecture](./docs/concepts/core/architecture.md) |
-| **Bring your own agent** | [Bring your own agent](./docs/workloads/bring-your-own-agent.md) |
-| **Deploy agents and tools** | [Deploy an agent](./docs/workloads/deploy-an-agent.md) · [Deploy a tool](./docs/workloads/deploy-a-tool.md) |
-| **Skills** | [Skills](./docs/concepts/experiments/skills.md) |
-| **Identity, security, and AuthBridge** | [Security overview](./docs/security/index.md) · [AuthBridge](./docs/security/authbridge.md) |
-| **Install and operate** | [Install and operate](./docs/operate/index.md) |
+| **Get started on your laptop** | [Quickstart — laptop](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/get-started/laptop.md) (v0.9.0 snapshot; today, start with [cortex](https://github.com/rossoctl/cortex)) |
+| **Get started on Kubernetes** | [Quickstart — Kubernetes](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/get-started/kubernetes.md) (v0.9.0 snapshot) |
+| **What is ready, what is an experiment** | [Concepts](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/index.md) (v0.9.0 snapshot) |
+| **Architecture** | [Architecture](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/core/architecture.md) |
+| **Bring your own agent** | [Bring your own agent](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/workloads/bring-your-own-agent.md) |
+| **Deploy agents and tools** | [Deploy an agent](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/workloads/deploy-an-agent.md) · [Deploy a tool](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/workloads/deploy-a-tool.md) (v0.9.0 snapshot) |
+| **Skills** | [Skills](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/concepts/experiments/skills.md) |
+| **Identity, security, and AuthBridge** | [Security overview](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/security/index.md) · [AuthBridge](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/security/authbridge.md) (v0.9.0 snapshot) |
+| **Install and operate** | [Install and operate](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/operate/index.md) |
 | **CLI, CRDs, glossary** | [Reference](./docs/reference/index.md) |
 | **Demos and examples** | [Resources](./docs/resources.md) |
-| **Troubleshooting** | [Troubleshooting](./docs/operate/troubleshooting.md) |
-| **Developer guide** | [Developer's Guide](./docs/_internal/dev-guide.md) |
+| **Troubleshooting** | [Troubleshooting](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/operate/troubleshooting.md) |
+| **Developer guide** | [Developer's Guide](https://github.com/rossoctl/rossoctl/tree/v0.9.0/docs/_internal/dev-guide.md) (v0.9.0 snapshot, draft) |
 
 ## Contributing
 
