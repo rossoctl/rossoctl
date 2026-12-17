@@ -30,8 +30,9 @@ rossoctl/
 │   └── rossoctl-deps/       # Dependencies
 ├── deployments/
 │   └── envs/               # Environment values
-├── .claude/               # Claude Code settings and commands (skills live in
-│   │                        # github.com/rossoctl/agent-skills, installed as plugins)
+├── .claude/                # Claude Code settings and commands (skills live
+│                           # in github.com/rossoctl/agent-skills, installed
+│                           # as plugins)
 └── docs/                   # Documentation
 ```
 
@@ -50,17 +51,19 @@ rossoctl/
 Skills provide guided workflows and are maintained in
 [rossoctl/agent-skills](https://github.com/rossoctl/agent-skills). They load in
 this repository as plugins from the `rossoctl-agent-skills` marketplace (see
-`.claude/settings.json`). Skill names use hyphens (`tdd-kind`, not `tdd:kind`):
+`.claude/settings.json`). Directory and frontmatter names use hyphens
+(`tdd-kind`, not `tdd:kind`); a skill is invoked with its plugin prefix:
+`tdd:tdd-kind`, `/k8s:k8s-pods`.
 
 | Category | Skills (invoke with `Skill` tool) |
 |----------|--------|
-| Kubernetes | `k8s-health`, `k8s-pods`, `k8s-logs` |
-| Clusters | `kind-cluster`, `hypershift-cluster` |
-| Auth | `auth-keycloak-confidential-client`, `auth-otel-oauth2-exporter` |
-| Istio | `istio-ambient-waypoint` |
-| OpenShift | `openshift-debug`, `openshift-routes`, `openshift-trusted-ca-bundle` |
-| Testing | `tdd-hypershift`, `testing-kubectl-debugging`, `k8s-live-debugging` |
-| Git | `git-worktree` |
+| Kubernetes | `k8s:k8s-health`, `k8s:k8s-pods`, `k8s:k8s-logs` |
+| Clusters | `kind:kind-cluster`, `hypershift:hypershift-cluster` |
+| Auth | `auth:auth-keycloak-confidential-client`, `auth:auth-otel-oauth2-exporter` |
+| Istio | `istio:istio-ambient-waypoint` |
+| OpenShift | `openshift:openshift-debug`, `openshift:openshift-routes`, `openshift:openshift-trusted-ca-bundle` |
+| Testing | `tdd:tdd-hypershift`, `testing:testing-kubectl-debugging`, `k8s:k8s-live-debugging` |
+| Git | `git:git-worktree` |
 
 See [docs/concepts/experiments/skills.md](docs/concepts/experiments/skills.md) for the skill index and [docs/_internal/developer/README.md](docs/_internal/developer/README.md) for Claude Code workflows.
 

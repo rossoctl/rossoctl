@@ -6,7 +6,7 @@ draft: true       # excluded from https://www.rossoctl.dev/
 
 Guide for developing, maintaining, and improving Claude Code skills for Rossoctl.
 The skills live in the [rossoctl/agent-skills](https://github.com/rossoctl/agent-skills)
-repository and load into this repository as plugins from the `rossoctl-agent-skills`
+repository and load into this repository as plugins from the `rossoctl:rossoctl-agent-skills`
 marketplace.
 
 ## Table of Contents
@@ -81,8 +81,8 @@ flowchart TD
 | Type | Example | Has Diagram? | Description |
 |------|---------|:---:|-------------|
 | **Router** | `tdd/`, `rca/`, `ci/` | Yes | Picks the right sub-skill based on context |
-| **Workflow** | `tdd-ci`, `rca-kind`, `skills-scan` | Yes | Multi-step process with phases |
-| **Reference** | `k8s-pods`, `auth-keycloak-*` | No | Commands and troubleshooting for a topic |
+| **Workflow** | `tdd:tdd-ci`, `rca:rca-kind`, `skills:skills-scan` | Yes | Multi-step process with phases |
+| **Reference** | `k8s:k8s-pods`, `auth-keycloak-*` | No | Commands and troubleshooting for a topic |
 | **Index** | `git/`, `k8s/`, `auth/` | No | Lists sub-skills, no routing logic |
 
 ### Naming Conventions
@@ -98,27 +98,27 @@ skills/<category>-<name>/SKILL.md   (in the agent-skills repository)
 
 ## Skills Lifecycle
 
-### 1. `skills-scan` — Audit and Discover
+### 1. `skills:skills-scan` — Audit and Discover
 
 Scans the repository and compares the tech stack against existing skills. Identifies gaps, stale skills, broken references, and quality issues. Produces a structured report.
 
 **Use when**: onboarding to a repo, after tech stack changes, periodic hygiene.
 
-### 2. `skills-write` — Create New Skills
+### 2. `skills:skills-write` — Create New Skills
 
 Provides the template, checklist, and conventions for creating a new skill. Covers frontmatter, content guidelines, command format (sandbox vs management), workflow diagrams, and task tracking.
 
-`skills-write` handles both creating new skills and editing existing ones. When editing, read the skill first, apply the same checklist, and ensure the diagram still matches the textual flow.
+`skills:skills-write` handles both creating new skills and editing existing ones. When editing, read the skill first, apply the same checklist, and ensure the diagram still matches the textual flow.
 
 **Use when**: creating a new skill, or making significant edits to an existing one.
 
-### 3. `skills-validate` — Check Quality
+### 3. `skills:skills-validate` — Check Quality
 
 Validates that skills meet the standard: frontmatter, naming, diagram presence, command format, auto-approve coverage. Can validate a single skill or all skills at once.
 
 **Use when**: after writing/editing a skill, before committing.
 
-### 4. `skills-retrospective` — Learn from Sessions
+### 4. `skills:skills-retrospective` — Learn from Sessions
 
 Reviews the current session's work to identify skill gaps, blind paths, and improvement opportunities. Analyzes commit history for revert/fix chains that indicate wasted iterations. Proposes a plan for skill improvements.
 
@@ -128,10 +128,10 @@ Reviews the current session's work to identify skill gaps, blind paths, and impr
 
 | Skill | Input | Output | Invokes |
 |-------|-------|--------|---------|
-| `skills-scan` | Repository | Gap report + recommendations | `skills-validate`, `skills-write` |
-| `skills-write` | Skill name + content | New/updated SKILL.md | `skills-validate` |
-| `skills-validate` | Skill file(s) | Pass/fail with issues | — |
-| `skills-retrospective` | Session history | Improvement plan | `skills-write` |
+| `skills:skills-scan` | Repository | Gap report + recommendations | `skills:skills-validate`, `skills:skills-write` |
+| `skills:skills-write` | Skill name + content | New/updated SKILL.md | `skills:skills-validate` |
+| `skills:skills-validate` | Skill file(s) | Pass/fail with issues | — |
+| `skills:skills-retrospective` | Session history | Improvement plan | `skills:skills-write` |
 
 ### Data Flow
 
@@ -160,11 +160,11 @@ git worktree add .worktrees/skills-<topic> -b docs/skills-<topic> upstream/main
 
 ### Step 2: Write or edit skills
 
-Work in the worktree. Follow `skills-write` for new skills, or read-then-edit for existing ones.
+Work in the worktree. Follow `skills:skills-write` for new skills, or read-then-edit for existing ones.
 
 ### Step 3: Validate
 
-Run `skills-validate` on changed skills. Check:
+Run `skills:skills-validate` on changed skills. Check:
 - Frontmatter matches directory name
 - Mermaid diagram matches textual flow (for workflow/router skills)
 - Commands are copy-pasteable and auto-approve-compatible
@@ -190,7 +190,7 @@ git worktree remove .worktrees/skills-<topic>
 
 ## Retrospective Deep Dive
 
-The `skills-retrospective` skill is the feedback loop that makes the skills system self-improving. Here is a detailed analysis of how it works and what to watch for.
+The `skills:skills-retrospective` skill is the feedback loop that makes the skills system self-improving. Here is a detailed analysis of how it works and what to watch for.
 
 ### What It Does Well
 
@@ -275,8 +275,8 @@ flowchart TD
 - **One concern per skill** — a skill should do one thing well
 - **Test commands** — every command in a skill should be copy-pasteable and work
 - **Match diagram to text** — if the text says "Phase 1, 2, 3", the diagram must show 1→2→3
-- **Use the checklist** — `skills-write` has a pre-commit checklist, use it every time
-- **Run validate** — `skills-validate` catches issues before reviewers do
+- **Use the checklist** — `skills:skills-write` has a pre-commit checklist, use it every time
+- **Run validate** — `skills:skills-validate` catches issues before reviewers do
 - **Cross-reference** — update parent SKILL.md and README when adding skills
 - **Keep it actionable** — commands and decisions, not explanations
 
