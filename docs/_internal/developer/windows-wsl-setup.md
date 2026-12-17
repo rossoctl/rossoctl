@@ -59,22 +59,17 @@ cd ~/projects/rossoctl
 claude
 ```
 
-All skill files (including those with `:` in folder names) will load correctly.
+All skill files will load correctly.
 
 ## Common issues
 
-### `error: invalid path '.claude/skills/auth:keycloak-confidential-client/SKILL.md'`
+### `error: invalid path` for files with colons in the name
 
-This error means you cloned onto a Windows drive. Fix:
-
-```bash
-# Remove the broken clone
-rm -rf /mnt/c/Users/YourName/rossoctl
-
-# Clone into the Linux filesystem instead
-cd ~/projects
-git clone https://github.com/rossoctl/rossoctl.git
-```
+Historical: earlier releases stored Claude Code skills in directories named
+`auth:keycloak-confidential-client`, which Windows cannot represent. The skills
+moved to [rossoctl/agent-skills](https://github.com/rossoctl/agent-skills) with
+hyphenated names, so this error no longer occurs. Keep clones on the Linux
+filesystem anyway for speed.
 
 ### Slow file operations
 
