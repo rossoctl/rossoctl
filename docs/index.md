@@ -17,7 +17,7 @@ organization-level index: what each project does, and where to find it.
 | See, secure, and optimize what your agent touches | [cortex](https://github.com/rossoctl/cortex) — the programmable proxy for AI agents |
 | Run stateful coding agents on a dense runtime | [moca](https://github.com/rossoctl/moca) — sessions resume exactly where they left off |
 | Wake an agent from a Kafka message | [eventing-lab](https://github.com/rossoctl/eventing-lab) — event-driven agent wake path |
-| Benchmark sandboxed-agent hosting | [autobench](https://github.com/rossoctl/autobench) and [autobench-sandboxes](https://github.com/rossoctl/autobench-sandboxes) |
+| Benchmark sandboxed-agent hosting | [autobench](https://github.com/rossoctl/autobench) |
 | Lower token cost and latency | [context-guru](https://github.com/rossoctl/context-guru) — context optimization for coding agents |
 | Automate repository maintenance | [repoman](https://github.com/rossoctl/repoman) and [agent-skills](https://github.com/rossoctl/agent-skills) |
 
