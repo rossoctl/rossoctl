@@ -24,9 +24,8 @@ rossoctl/
 Skills are maintained in
 [rossoctl/agent-skills](https://github.com/rossoctl/agent-skills) and load in
 this repository as plugins from the `rossoctl-agent-skills` marketplace. The
-marketplace registration and the plugin entries in `.claude/settings.json`
-land with PR #2790 — merge that before or with this change, or the paragraph
-does not hold. Skill directory names use hyphens (`tdd-kind`, not `tdd:kind`);
+marketplace registration and the plugin entries live in
+`.claude/settings.json`. Skill directory names use hyphens (`tdd-kind`, not `tdd:kind`);
 invocation uses the plugin prefix (`tdd:tdd-kind`).
 
 ## Documentation Workflow
