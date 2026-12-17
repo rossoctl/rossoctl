@@ -98,4 +98,4 @@ docs/developer/
 - [Developer Guide](../dev-guide.md) - Git workflow, UI development
 - [Components](../../concepts/core/architecture.md) - Architecture and component details
 - [Local Setup Scripts](../../../.github/scripts/local-setup/README.md) - Script reference and quick commands (primary developer flow reference)
-- [Claude Code Skills](../../../.claude/skills/README.md) - Skill index and workflow diagrams
+- [Claude Code Skills](https://github.com/rossoctl/agent-skills/blob/main/skills/README.md) - Skill index and workflow diagrams

@@ -435,7 +435,7 @@ Fix any found before tagging.
 
 ## Using the Release Skill
 
-The `.claude/skills/release/SKILL.md` skill (see [PR #1021](https://github.com/rossoctl/rossoctl/pull/1021))
+The `release` skill in [rossoctl/agent-skills](https://github.com/rossoctl/agent-skills) (originally [PR #1021](https://github.com/rossoctl/rossoctl/pull/1021))
 provides an interactive, AI-assisted workflow that automates the steps in this
 guide. It handles multi-repo coordination, artifact verification, and release
 notes generation.
